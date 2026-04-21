@@ -58,7 +58,7 @@ export default function OrdersPage() {
       ) : (
         <div className="space-y-4">
           {orders.map((order) => {
-            const addr = order.shippingAddress as Record<string, string>;
+            const addr = order.shippingAddress as unknown as Record<string, string>;
             return (
               <Link
                 key={order.id}

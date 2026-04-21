@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams, useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle, Package, ArrowRight, Truck } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
@@ -18,6 +18,7 @@ const STATUS_LABELS: Record<string, string> = {
 
 export default function OrderDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const isNew = searchParams.get("new") === "1";
   const [order, setOrder] = useState<Order | null>(null);
@@ -51,7 +52,7 @@ export default function OrderDetailPage() {
   );
 
   const currentStep = STATUS_STEPS.indexOf(order.status);
-  const addr = order.shippingAddress as Record<string, string>;
+  const addr = order.shippingAddress as unknown as Record<string, string>;
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
