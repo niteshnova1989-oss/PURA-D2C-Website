@@ -42,7 +42,8 @@ export default function AccountPage() {
     return <div className="flex justify-center py-24"><div className="w-8 h-8 border-2 border-sage border-t-transparent rounded-full animate-spin" /></div>;
   }
 
-  const user = session!.user;
+  const user = session?.user;
+  if (!user) return null;
   const initials = user.name?.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase() || "U";
 
   return (
