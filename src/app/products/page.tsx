@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "@/components/product/ProductCard";
@@ -16,7 +16,7 @@ const SORT_OPTIONS = [
   { value: "price-desc", label: "Price: High to Low" },
 ];
 
-export default function ProductsPage() {
+function ProductsCatalog() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -210,5 +210,13 @@ export default function ProductsPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense>
+      <ProductsCatalog />
+    </Suspense>
   );
 }

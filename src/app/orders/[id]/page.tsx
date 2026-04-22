@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle, Package, ArrowRight, Truck } from "lucide-react";
@@ -16,7 +16,7 @@ const STATUS_LABELS: Record<string, string> = {
   PENDING: "Order Placed", PROCESSING: "Processing", SHIPPED: "Shipped", DELIVERED: "Delivered",
 };
 
-export default function OrderDetailPage() {
+function OrderDetail() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -159,5 +159,13 @@ export default function OrderDetailPage() {
         </Link>
       </div>
     </div>
+  );
+}
+
+export default function OrderDetailPage() {
+  return (
+    <Suspense>
+      <OrderDetail />
+    </Suspense>
   );
 }
